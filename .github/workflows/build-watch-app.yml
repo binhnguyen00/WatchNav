@@ -19,6 +19,13 @@ on:
           - "4"
           - "3"
         default: "6"
+      build_mode:
+        description: "debug = plain JS (GT 4), release = adds bytecode (needed by API 3 watches such as GT 2)"
+        type: choice
+        options:
+          - debug
+          - release
+        default: debug
       watch_package:
         description: "Watch package name, as registered in your AppGallery Connect"
         required: false
@@ -125,6 +132,7 @@ jobs:
           HUASIDELOAD_OUT_DIR: ${{ github.workspace }}/WatchAppsOut
           HUASIDELOAD_PHONE_PACKAGE: ${{ github.event.inputs.phone_bundle_id || 'com.vietwatchnav.app' }}
           HAS_SECRETS: ${{ steps.signing.outputs.has_secrets }}
+          BUILD_MODE: ${{ inputs.build_mode }}
         run: |
           set -euo pipefail
           export OHOS_SDK="$HOME/ohos-sdk/9"
@@ -132,10 +140,10 @@ jobs:
           chmod +x HuaSideloadTools/tools/build-watch-app.sh
           chmod +x "$OHOS_SDK/toolchains/restool" || true
           if [ "$HAS_SECRETS" = "true" ]; then
-            HuaSideloadTools/tools/build-watch-app.sh build/watch-app debug
+            HuaSideloadTools/tools/build-watch-app.sh build/watch-app "$BUILD_MODE"
           else
             export HUASIDELOAD_SKIP_SIGN=1
-            HuaSideloadTools/tools/build-watch-app.sh build/watch-app debug
+            HuaSideloadTools/tools/build-watch-app.sh build/watch-app "$BUILD_MODE"
             mkdir -p WatchAppsOut
             cp build/watch-app/build/out/unsigned.bin WatchAppsOut/VietWatchNav-unsigned.bin
             cp "$OHOS_SDK/toolchains/lib/hap-sign-tool.jar" WatchAppsOut/hap-sign-tool.jar
