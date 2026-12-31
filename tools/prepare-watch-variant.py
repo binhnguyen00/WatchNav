@@ -34,6 +34,7 @@ def main():
     parser.add_argument("model", choices=SCREEN_SIZES)
     parser.add_argument("output", type=Path)
     parser.add_argument("--api", type=int, default=6, help="lowest watch API level the package accepts")
+    parser.add_argument("--package", help="watch package name registered in AppGallery Connect")
     args = parser.parse_args()
 
     source = Path(__file__).resolve().parent.parent / "WatchApp"
@@ -49,6 +50,10 @@ def main():
 
     config_path = main_dir / "config.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if args.package:
+        if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+", args.package):
+            sys.exit("--package is not a valid package name")
+        config["app"]["bundleName"] = args.package
     api = config["app"]["apiVersion"]
     if not 1 <= args.api <= api["target"]:
         sys.exit(f"--api must be between 1 and {api['target']}")

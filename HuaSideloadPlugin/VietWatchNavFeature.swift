@@ -13,7 +13,8 @@ final class VietWatchNavPrivateFeatures: NSObject, WatchFeatureProvider {
 
 @MainActor
 final class VietWatchNavFeature: NSObject, WatchFeature, ObservableObject {
-    static let watchBundleID = "com.vietwatchnav.watch"
+    /// Package names are unique across AppGallery Connect, so each developer may need their own (set at build time).
+    static let watchBundleID = Bundle.main.object(forInfoDictionaryKey: "WatchAppPackage") as? String ?? "com.vietwatchnav.watch"
 
     private weak var host: WatchFeatureHost?
     private let navViewModel = NavigationViewModel()

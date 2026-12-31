@@ -5,12 +5,13 @@
 #   tools/watch-signing.sh init                 create the key and mykey.csr (once)
 #   tools/watch-signing.sh sign <artifact-dir>  sign VietWatchNav-unsigned.bin from GitHub Actions
 #
-# Everything is kept in signing/ (ignored by git). WATCH_SIGNING_DIR overrides the folder.
+# Everything is kept in signing/ (ignored by git). WATCH_SIGNING_DIR overrides the folder,
+# WATCH_PACKAGE the watch package name.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="${WATCH_SIGNING_DIR:-$REPO/signing}"
-PACKAGE="com.vietwatchnav.watch"
+PACKAGE="${WATCH_PACKAGE:-com.vietwatchnav.watch}"
 CERT="$DIR/mykey-debug.cer"
 PROFILE="$DIR/profiles/$PACKAGE.p7b"
 
@@ -57,5 +58,5 @@ sign() {
 case "${1:-}" in
   init) init ;;
   sign) shift; sign "$@" ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
 esac

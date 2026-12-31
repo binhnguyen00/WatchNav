@@ -89,3 +89,4 @@ Chưa kiểm tra trên máy thật; firmware GT 2 có thể không cho cài app 
 - Nếu Sideloadly đổi Bundle ID, sửa file chưa ký bằng `tools/set-phone-package.py` thay vì build lại.
 - Lỗi **103 sau 50%**: đồng hồ từ chối nội dung gói; gửi log để kiểm tra.
 - Vẫn không cài được: dùng chỉ đường qua thông báo Huawei Health, không cần app trên đồng hồ.
+- Nếu AppGallery Connect báo **package name already exists**, đăng ký tên khác và nhập tên đó vào ô `watch_package` của **cả hai** workflow. Khi ký trên máy Mac, đặt `WATCH_PACKAGE=<tên đó>`.

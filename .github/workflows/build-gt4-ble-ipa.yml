@@ -7,6 +7,10 @@ on:
         description: "iOS Bundle Identifier (keep default if unsure)"
         required: false
         default: "com.vietwatchnav.app"
+      watch_package:
+        description: "Watch package name (same as in the watch app build)"
+        required: false
+        default: "com.vietwatchnav.watch"
 
 jobs:
   build-gt4-ble:
@@ -27,6 +31,7 @@ jobs:
       - name: Assemble combined XcodeGen project
         env:
           BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.vietwatchnav.app' }}
+          WATCH_PACKAGE: ${{ github.event.inputs.watch_package || 'com.vietwatchnav.watch' }}
         run: |
           mkdir -p Combined/HuaSideloadCore Combined/VietWatchNav Combined/Plugin Combined/WatchApps Combined/WatchFaces
           cp -R HuaSideloadCore/HuaSideload/. Combined/HuaSideloadCore/
@@ -79,6 +84,7 @@ jobs:
                   CFBundleShortVersionString: "1.2.0"
                   CFBundleVersion: "3"
                   LSRequiresIPhoneOS: true
+                  WatchAppPackage: "${WATCH_PACKAGE}"
                   NSBluetoothAlwaysUsageDescription: "Cần Bluetooth để kết nối đồng hồ Huawei và gửi Mini-Map trực tiếp."
                   NSLocationWhenInUseUsageDescription: "VietWatchNav cần quyền vị trí để hiển thị bản đồ và dẫn đường theo thời gian thực."
                   NSLocationAlwaysAndWhenInUseUsageDescription: "VietWatchNav cần quyền vị trí chạy nền để tiếp tục gửi Mini-Map lên đồng hồ Huawei khi khóa màn hình."

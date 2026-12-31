@@ -19,6 +19,10 @@ on:
           - "4"
           - "3"
         default: "6"
+      watch_package:
+        description: "Watch package name, as registered in your AppGallery Connect"
+        required: false
+        default: "com.vietwatchnav.watch"
       phone_bundle_id:
         description: "iPhone app Bundle ID (matches what is shown in VietWatchNav BLE screen)"
         required: false
@@ -87,6 +91,7 @@ jobs:
           HW_CERT_B64: ${{ secrets.HW_CERT_B64 }}
           HW_PROFILE_B64: ${{ secrets.HW_PROFILE_B64 }}
           HW_SIGN_PASSWORD: ${{ secrets.HW_SIGN_PASSWORD }}
+          WATCH_PACKAGE: ${{ inputs.watch_package }}
           SKIP_SIGN: ${{ github.event.inputs.skip_sign }}
         run: |
           if [ "$SKIP_SIGN" = "true" ] || [ -z "$HW_KEYSTORE_B64" ] || [ -z "$HW_CERT_B64" ] || [ -z "$HW_PROFILE_B64" ] || [ -z "$HW_SIGN_PASSWORD" ]; then
@@ -96,7 +101,7 @@ jobs:
             mkdir -p signing/profiles
             echo "$HW_KEYSTORE_B64" | base64 -d > signing/mykey.p12
             echo "$HW_CERT_B64" | base64 -d > signing/mykey-debug.cer
-            echo "$HW_PROFILE_B64" | base64 -d > signing/profiles/com.vietwatchnav.watch.p7b
+            echo "$HW_PROFILE_B64" | base64 -d > "signing/profiles/$WATCH_PACKAGE.p7b"
             printf '%s' "$HW_SIGN_PASSWORD" > signing/password.txt
             cat > signing/signing.env <<'EOF'
           SIGN_KEY_ALIAS=mykey
@@ -111,7 +116,8 @@ jobs:
         env:
           WATCH_MODEL: ${{ inputs.watch_model }}
           COMPATIBLE_API: ${{ inputs.compatible_api }}
-        run: python3 tools/prepare-watch-variant.py "$WATCH_MODEL" build/watch-app --api "$COMPATIBLE_API"
+          WATCH_PACKAGE: ${{ inputs.watch_package }}
+        run: python3 tools/prepare-watch-variant.py "$WATCH_MODEL" build/watch-app --api "$COMPATIBLE_API" --package "$WATCH_PACKAGE"
 
       - name: Compile (& sign) VietWatchNav.bin
         env:
