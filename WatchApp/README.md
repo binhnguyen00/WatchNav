@@ -84,7 +84,7 @@ Chưa kiểm tra trên máy thật; firmware GT 2 có thể không cho cài app 
 - Khi ghép nối, để **Pairing method: Automatic**. Nếu không ghép được, thử **HiChain Lite**.
 - Lỗi **103 ngay sau 10%**: sai UDID, chứng chỉ hoặc tên gói trong `.p7b`.
 - GT 2 firmware 11.2.17.6 báo **API 3** (dòng `App platform` trong tab **Log**), nên build với `compatible_api` là `3`.
-- GT 2 không gửi UDID. Tính bằng `tools/watch-udid.py` (chưa xác nhận trên GT 2) hoặc xem trong DevEco Assistant trên Android.
+- GT 2 không gửi UDID. Tính bằng `tools/watch-device-id.py` (chưa xác nhận trên GT 2) hoặc xem trong DevEco Assistant trên Android.
 - Ký trên máy Mac: `tools/watch-signing.sh init`, rồi `tools/watch-signing.sh sign <thư mục artifact>`.
 - Nếu Sideloadly đổi Bundle ID, sửa file chưa ký bằng `tools/set-phone-package.py` thay vì build lại.
 - Lỗi **103 sau 50%**: đồng hồ từ chối nội dung gói; gửi log để kiểm tra.
