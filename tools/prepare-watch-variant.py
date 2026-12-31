@@ -4,7 +4,7 @@
 The sources in WatchApp/ are written for the 466x466 GT 4. Lite wearables use raw pixels here
 (autoDesignWidth is false), so smaller screens need their own full-screen size and HUD offsets.
 
-  tools/prepare-watch-variant.py gt2-46mm build/watch-gt2-46mm --api 6
+  tools/prepare-watch-variant.py gt2-46mm build/watch-gt2-46mm --api 3
 """
 import argparse
 import json
@@ -52,7 +52,9 @@ def main():
     api = config["app"]["apiVersion"]
     if not 1 <= args.api <= api["target"]:
         sys.exit(f"--api must be between 1 and {api['target']}")
-    api["compatible"] = args.api
+    if args.api != api["compatible"]:
+        # Older installers may compare either value with the watch's own API level
+        api["compatible"] = api["target"] = args.api
     config["module"]["js"][0]["window"]["designWidth"] = size
     config_path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.model}: {size}x{size}, compatible API {args.api} -> {args.output}")

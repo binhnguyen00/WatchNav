@@ -11,12 +11,13 @@ on:
           - gt2-46mm
         default: gt4
       compatible_api:
-        description: "Lowest watch API level (keep 6; try 5 or 4 only if install fails with 103 after 50%)"
+        description: "Watch API level, see App platform in the iPhone app log (GT 4: 6, GT 2: 3)"
         type: choice
         options:
           - "6"
           - "5"
           - "4"
+          - "3"
         default: "6"
       phone_bundle_id:
         description: "iPhone app Bundle ID (matches what is shown in VietWatchNav BLE screen)"
