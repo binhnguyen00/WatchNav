@@ -1,0 +1,43 @@
+<stack class="root">
+    <!-- No canvas on this watch: the route is a row of dots, unused ones are parked off screen -->
+    <stack class="map">
+        <div class="dot" style="left: {{r0x}}; top: {{r0y}};"></div>
+        <div class="dot" style="left: {{r1x}}; top: {{r1y}};"></div>
+        <div class="dot" style="left: {{r2x}}; top: {{r2y}};"></div>
+        <div class="dot" style="left: {{r3x}}; top: {{r3y}};"></div>
+        <div class="dot" style="left: {{r4x}}; top: {{r4y}};"></div>
+        <div class="dot" style="left: {{r5x}}; top: {{r5y}};"></div>
+        <div class="dot" style="left: {{r6x}}; top: {{r6y}};"></div>
+        <div class="dot" style="left: {{r7x}}; top: {{r7y}};"></div>
+        <div class="dot" style="left: {{r8x}}; top: {{r8y}};"></div>
+        <div class="dot" style="left: {{r9x}}; top: {{r9y}};"></div>
+        <div class="dot" style="left: {{r10x}}; top: {{r10y}};"></div>
+        <div class="dot" style="left: {{r11x}}; top: {{r11y}};"></div>
+        <div class="dot" style="left: {{r12x}}; top: {{r12y}};"></div>
+        <div class="dot" style="left: {{r13x}}; top: {{r13y}};"></div>
+        <div class="dot" style="left: {{r14x}}; top: {{r14y}};"></div>
+        <div class="dot" style="left: {{r15x}}; top: {{r15y}};"></div>
+        <div class="dot" style="left: {{r16x}}; top: {{r16y}};"></div>
+        <div class="dot" style="left: {{r17x}}; top: {{r17y}};"></div>
+        <div class="dot" style="left: {{r18x}}; top: {{r18y}};"></div>
+        <div class="dot" style="left: {{r19x}}; top: {{r19y}};"></div>
+        <div class="dot" style="left: {{r20x}}; top: {{r20y}};"></div>
+        <div class="dot" style="left: {{r21x}}; top: {{r21y}};"></div>
+        <div class="dot" style="left: {{r22x}}; top: {{r22y}};"></div>
+        <div class="dot" style="left: {{r23x}}; top: {{r23y}};"></div>
+        <div class="dot" style="left: {{r24x}}; top: {{r24y}};"></div>
+        <div class="dot" style="left: {{r25x}}; top: {{r25y}};"></div>
+        <div class="turn" style="left: {{turnX}}; top: {{turnY}};"></div>
+        <image class="me" style="left: 106; top: 162;" src="/common/images/me.png"></image>
+    </stack>
+
+    <div class="top-hud">
+        <image class="arrow" src="{{arrowSrc}}"></image>
+        <text class="dist">{{distanceText}}</text>
+    </div>
+
+    <div class="bottom-hud">
+        <text class="road">{{roadText}}</text>
+        <text class="meta">{{etaText}}</text>
+    </div>
+</stack>

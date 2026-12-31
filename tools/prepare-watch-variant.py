@@ -42,6 +42,11 @@ def main():
         sys.exit(f"{args.output} already exists")
     shutil.copytree(source, args.output, ignore=shutil.ignore_patterns("build"))
 
+    # Files a model needs instead of, or on top of, the shared ones
+    overlay = source.parent / "WatchVariants" / args.model
+    if overlay.is_dir():
+        shutil.copytree(overlay, args.output, dirs_exist_ok=True)
+
     main_dir = args.output / "entry/src/main"
     size = SCREEN_SIZES[args.model]
     if size != BASE_SIZE:
