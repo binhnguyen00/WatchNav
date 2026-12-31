@@ -1,6 +1,6 @@
-# 96Deg Nav (iOS → Huawei Watch GT 4)
+# 96Deg Nav (iOS → Huawei Watch GT 4 / GT 2 46mm)
 
-Ứng dụng dẫn đường **100% miễn phí** cho **iPhone**, hỗ trợ chọn đường thông minh né kẹt xe và đồng bộ mũi tên chỉ đường, khoảng cách, tên đường, giờ đến (ETA) sang đồng hồ **Huawei Watch GT 4** qua Huawei Health — **không cần máy Mac** để build và **không cần tài khoản Apple Developer trả phí**.
+Ứng dụng dẫn đường **100% miễn phí** cho **iPhone**, hỗ trợ chọn đường thông minh né kẹt xe và đồng bộ mũi tên chỉ đường, khoảng cách, tên đường, giờ đến (ETA) sang đồng hồ **Huawei Watch GT 4** (và **GT 2 46mm**, đang thử nghiệm) qua Huawei Health — **không cần máy Mac** để build và **không cần tài khoản Apple Developer trả phí**.
 
 ## Tính năng (v1.1)
 
@@ -8,11 +8,11 @@
   - Hiển thị lớp **kẹt xe trực tiếp (`showsTraffic`)** xanh/vàng/đỏ ngay trên bản đồ iPhone.
   - Tự động tìm & so sánh **2–3 tuyến thay thế** kết hợp **Apple Maps Live Traffic** (miễn phí, không cần key) + **Valhalla OSM Xe máy** (và tùy chọn **TomTom API Key miễn phí 20.000 lượt/tháng** trong Cài đặt để xem kẹt xe riêng cho xe máy).
   - Tự chọn sẵn cung đường **Đỡ kẹt nhất** và hiển thị thẻ so sánh (`Thông thoáng` / `Đông vừa` / `Có kẹt xe`, chênh `+X phút`) để chạm đổi tuyến ngay.
-  - **Tự rà soát kẹt xe giữa chuyến (mỗi 3 phút):** nếu phát hiện đường khác nhanh hơn tối thiểu 3 phút → hiện thanh gợi ý 1 chạm đổi tuyến + báo rung lên GT 4.
+  - **Tự rà soát kẹt xe giữa chuyến (mỗi 3 phút):** nếu phát hiện đường khác nhanh hơn tối thiểu 3 phút → hiện thanh gợi ý 1 chạm đổi tuyến + báo rung lên đồng hồ.
 - **Mini-Map Vector xoay theo hướng chạy (`MiniMapProjector`):**
-  - Hiển thị trực tiếp **Mini-Map Vector** trong khung xem trước mặt đồng hồ tròn GT 4 trên iPhone.
-  - Kèm sẵn trọn bộ mã nguồn app đồng hồ Huawei GT 4 tại thư mục [WatchApp/](WatchApp/README.md) (Lite Wearable HML/CSS/JS vẽ `<canvas>` 2 lớp luân phiên) sẵn sàng ký Debug Profile & sideload lên GT 4.
-- **Đồng bộ Huawei Watch GT 4 qua thông báo ANCS (Huawei Health):** Tự động bắn thông báo kèm mũi tên (`↑ ↖ ← ↙ ↗ → ↘ ↺ ⟳ ★`) tại các mốc thông minh **`500m → 250m → 120m → 50m → 20m`**, khi chuyển ngã rẽ, đi lệch tuyến và khi đến nơi (tự xóa thông báo cũ để không spam).
+  - Hiển thị trực tiếp **Mini-Map Vector** trong khung xem trước mặt đồng hồ tròn trên iPhone.
+  - Kèm sẵn trọn bộ mã nguồn app đồng hồ Huawei tại thư mục [WatchApp/](WatchApp/README.md) (Lite Wearable HML/CSS/JS vẽ `<canvas>` 2 lớp luân phiên) sẵn sàng ký Debug Profile & sideload lên GT 4 (bản GT 2 46mm đang thử nghiệm, chưa kiểm tra trên máy thật).
+- **Đồng bộ đồng hồ Huawei qua thông báo ANCS (Huawei Health):** Tự động bắn thông báo kèm mũi tên (`↑ ↖ ← ↙ ↗ → ↘ ↺ ⟳ ★`) tại các mốc thông minh **`500m → 250m → 120m → 50m → 20m`**, khi chuyển ngã rẽ, đi lệch tuyến và khi đến nơi (tự xóa thông báo cũ để không spam).
 - **Đọc giọng nói tiếng Việt** (chạy nền ngay cả khi khóa màn hình iPhone) + **Chế độ Chạy thử (Demo GPS)**.
 
 ---
@@ -46,14 +46,14 @@ Bạn chỉ cần gửi file `.ipa` đó cho bạn bè. Trên Windows:
 
 ---
 
-## Cấu hình Huawei Watch GT 4 (3 bước)
+## Cấu hình đồng hồ Huawei (3 bước)
 
-1. Mở app **Huawei Health** trên iPhone → **Thiết bị** → chọn **Watch GT 4** → **Thông báo**.
+1. Mở app **Huawei Health** trên iPhone → **Thiết bị** → chọn đồng hồ của bạn → **Thông báo**.
 2. Bật công tắc cho ứng dụng **VietWatchNav**.
 3. Trong mục Thông báo của Huawei Health, **tắt** tùy chọn *"Tắt tiếng thông báo khi đang sử dụng điện thoại"* nếu muốn đồng hồ rung cả lúc mở sáng màn hình iPhone (khi đi xe ngoài đường, nên khóa màn hình iPhone bỏ túi — app vẫn bám GPS và gửi chỉ đường bình thường).
 
 ### Cách test nhanh ngay tại bàn
-1. Mở **VietWatchNav** → bấm biểu tượng **Cài đặt (⚙)** → bấm **Gửi thử thông báo lên GT 4 (sau 3 giây)** → khóa màn hình iPhone → chờ 3 giây xem GT 4 rung!
+1. Mở **VietWatchNav** → bấm biểu tượng **Cài đặt (⚙)** → bấm **Gửi thử thông báo lên đồng hồ (sau 3 giây)** → khóa màn hình iPhone → chờ 3 giây xem đồng hồ rung!
 2. Bấm nút **▶** ở góc phải màn hình chính để chạy giả lập tuyến **Chợ Bến Thành → Nhà thờ Đức Bà** và xem mũi tên tự nhảy + đồng hồ tự rung.
 
 ---

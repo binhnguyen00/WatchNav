@@ -42,7 +42,7 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSLocationWhenInUseUsageDescription: "96Deg Nav cần quyền vị trí để hiển thị bản đồ và dẫn đường theo thời gian thực."
-        NSLocationAlwaysAndWhenInUseUsageDescription: "96Deg Nav cần quyền vị trí chạy nền để tiếp tục chỉ đường và gửi mũi tên sang đồng hồ Huawei Watch GT 4 khi bạn khóa màn hình điện thoại."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "96Deg Nav cần quyền vị trí chạy nền để tiếp tục chỉ đường và gửi mũi tên sang đồng hồ Huawei khi bạn khóa màn hình điện thoại."
         UIBackgroundModes:
           - location
           - audio

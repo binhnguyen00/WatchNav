@@ -36,7 +36,7 @@ final class VietWatchNavFeature: NSObject, WatchFeature, ObservableObject {
 
     func watchPaired() {
         updateBLEState()
-        host?.log(.info, "VietWatchNav: GT 4 đã kết nối BLE — sẵn sàng gửi Mini-Map.")
+        host?.log(.info, "VietWatchNav: đồng hồ đã kết nối BLE — sẵn sàng gửi Mini-Map.")
     }
 
     func connectionLost() {
@@ -48,12 +48,12 @@ final class VietWatchNavFeature: NSObject, WatchFeature, ObservableObject {
         let type = message["t"] as? String ?? ""
         guard type == "ping" else { return false }
 
-        host?.log(.info, "VietWatchNav: GT 4 gửi ping")
+        host?.log(.info, "VietWatchNav: đồng hồ gửi ping")
         if let latest = navViewModel.lastNavPacket, navViewModel.screenMode == .navigating {
             sendPacket(latest)
         } else {
             host?.bridge(for: package)?.send(["t": "pong"])
-            lastStatus = "GT 4 đã kết nối app Mini-Map!"
+            lastStatus = "Đồng hồ đã kết nối app Mini-Map!"
         }
         updateBLEState()
         return true
@@ -93,7 +93,7 @@ final class VietWatchNavFeature: NSObject, WatchFeature, ObservableObject {
             tn: [124, 104]
         )
         sendDict(from: sample, via: bridge)
-        lastStatus = "Đã gửi Mini-Map mẫu lên GT 4!"
+        lastStatus = "Đã gửi Mini-Map mẫu lên đồng hồ!"
     }
 
     private func sendPacket(_ packet: NavPacket) {
@@ -149,7 +149,7 @@ final class VietWatchNavFeature: NSObject, WatchFeature, ObservableObject {
         let appReady = host?.bridge(for: Self.watchBundleID) != nil
         navViewModel.bleWatchConnected = paired && appReady
         if !paired {
-            navViewModel.bleWatchStatusText = "BLE: Chưa kết nối GT 4"
+            navViewModel.bleWatchStatusText = "BLE: Chưa kết nối đồng hồ"
         } else if !appReady {
             navViewModel.bleWatchStatusText = "BLE: Chưa nạp VietWatchNav.bin"
         } else {
@@ -177,7 +177,7 @@ private struct VietWatchNavSectionView: View {
                 HStack {
                     Image(systemName: "map.fill")
                         .foregroundColor(Color(red: 0.06, green: 0.78, blue: 0.49))
-                    Text("VietWatchNav — Mini-Map GT 4")
+                    Text("VietWatchNav — Mini-Map đồng hồ")
                         .font(.headline)
                 }
 
@@ -211,7 +211,7 @@ private struct VietWatchNavSectionView: View {
                 } label: {
                     HStack {
                         Image(systemName: "applewatch.radiowaves.left.and.right")
-                        Text("Gửi Mini-Map mẫu lên GT 4 (\(feature.packetCount) gói)")
+                        Text("Gửi Mini-Map mẫu lên đồng hồ (\(feature.packetCount) gói)")
                             .font(.subheadline.weight(.semibold))
                     }
                     .frame(maxWidth: .infinity)
@@ -228,7 +228,7 @@ private struct VietWatchNavSectionView: View {
         } header: {
             Text("VietWatchNav")
         } footer: {
-            Text("Cài file VietWatchNav.bin qua tab Install → Install from Files (.bin)… rồi mở VietWatchNav trên GT 4 để nhận Mini-Map trực tiếp.")
+            Text("Cài file VietWatchNav.bin qua tab Install → Install from Files (.bin)… rồi mở VietWatchNav trên đồng hồ để nhận Mini-Map trực tiếp.")
         }
         .fullScreenCover(isPresented: feature.presentingNavBinding) {
             ZStack(alignment: .topLeading) {

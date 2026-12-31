@@ -91,7 +91,7 @@ struct SearchSheetView: View {
                                         Text("Chạy thử: Bến Thành → Đức Bà")
                                             .font(.body.weight(.semibold))
                                             .foregroundColor(.white)
-                                        Text("Mô phỏng GPS để test mũi tên & rung GT 4")
+                                        Text("Mô phỏng GPS để test mũi tên & rung đồng hồ")
                                             .font(.caption)
                                             .foregroundColor(.secondary)
                                     }

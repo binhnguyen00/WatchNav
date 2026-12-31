@@ -1,8 +1,23 @@
-name: Build GT 4 Watch App (.bin)
+name: Build Watch App (.bin)
 
 on:
   workflow_dispatch:
     inputs:
+      watch_model:
+        description: "Watch model"
+        type: choice
+        options:
+          - gt4
+          - gt2-46mm
+        default: gt4
+      compatible_api:
+        description: "Lowest watch API level (keep 6; try 5 or 4 only if install fails with 103 after 50%)"
+        type: choice
+        options:
+          - "6"
+          - "5"
+          - "4"
+        default: "6"
       phone_bundle_id:
         description: "iPhone app Bundle ID (matches what is shown in VietWatchNav BLE screen)"
         required: false
@@ -15,7 +30,7 @@ on:
 
 jobs:
   build-watch-bin:
-    name: Compile & Sign VietWatchNav.bin (GT 4)
+    name: Compile & Sign VietWatchNav.bin (${{ inputs.watch_model }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -91,6 +106,12 @@ jobs:
             echo "has_secrets=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Prepare sources for the selected watch
+        env:
+          WATCH_MODEL: ${{ inputs.watch_model }}
+          COMPATIBLE_API: ${{ inputs.compatible_api }}
+        run: python3 tools/prepare-watch-variant.py "$WATCH_MODEL" build/watch-app --api "$COMPATIBLE_API"
+
       - name: Compile (& sign) VietWatchNav.bin
         env:
           HUASIDELOAD_SIGNING_DIR: ${{ github.workspace }}/signing
@@ -104,12 +125,12 @@ jobs:
           chmod +x HuaSideloadTools/tools/build-watch-app.sh
           chmod +x "$OHOS_SDK/toolchains/restool" || true
           if [ "$HAS_SECRETS" = "true" ]; then
-            HuaSideloadTools/tools/build-watch-app.sh WatchApp debug
+            HuaSideloadTools/tools/build-watch-app.sh build/watch-app debug
           else
             export HUASIDELOAD_SKIP_SIGN=1
-            HuaSideloadTools/tools/build-watch-app.sh WatchApp debug
+            HuaSideloadTools/tools/build-watch-app.sh build/watch-app debug
             mkdir -p WatchAppsOut
-            cp WatchApp/build/out/unsigned.bin WatchAppsOut/VietWatchNav-unsigned.bin
+            cp build/watch-app/build/out/unsigned.bin WatchAppsOut/VietWatchNav-unsigned.bin
             cp "$OHOS_SDK/toolchains/lib/hap-sign-tool.jar" WatchAppsOut/hap-sign-tool.jar
             cp HuaSideloadTools/tools/check-watch-bin.py WatchAppsOut/check-watch-bin.py
           fi
@@ -122,6 +143,6 @@ jobs:
       - name: Upload Watch App artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VietWatchNav-GT4-watch-bin
+          name: VietWatchNav-${{ inputs.watch_model == 'gt4' && 'GT4' || 'GT2-46mm' }}-watch-bin
           path: WatchAppsOut/
           retention-days: 30

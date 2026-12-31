@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>96Deg Nav cần quyền vị trí chạy nền để tiếp tục chỉ đường và gửi mũi tên sang đồng hồ Huawei Watch GT 4 khi bạn khóa màn hình điện thoại.</string>
+	<string>96Deg Nav cần quyền vị trí chạy nền để tiếp tục chỉ đường và gửi mũi tên sang đồng hồ Huawei khi bạn khóa màn hình điện thoại.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>96Deg Nav cần quyền vị trí để hiển thị bản đồ và dẫn đường theo thời gian thực.</string>
 	<key>UIApplicationSceneManifest</key>

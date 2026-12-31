@@ -46,7 +46,7 @@ struct WatchPreviewView: View {
                 // Crisp maneuver HUD overlaid on the watch mini-map
                 VStack {
                     VStack(spacing: 1) {
-                        Text("GT 4 MINI-MAP")
+                        Text("MINI-MAP")
                             .font(.system(size: 7.5, weight: .bold))
                             .foregroundColor(Color(red: 0.20, green: 0.88, blue: 0.62).opacity(0.9))
 

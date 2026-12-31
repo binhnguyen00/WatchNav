@@ -79,9 +79,9 @@ jobs:
                   CFBundleShortVersionString: "1.2.0"
                   CFBundleVersion: "3"
                   LSRequiresIPhoneOS: true
-                  NSBluetoothAlwaysUsageDescription: "Cần Bluetooth để kết nối Huawei Watch GT 4 và gửi Mini-Map trực tiếp."
+                  NSBluetoothAlwaysUsageDescription: "Cần Bluetooth để kết nối đồng hồ Huawei và gửi Mini-Map trực tiếp."
                   NSLocationWhenInUseUsageDescription: "VietWatchNav cần quyền vị trí để hiển thị bản đồ và dẫn đường theo thời gian thực."
-                  NSLocationAlwaysAndWhenInUseUsageDescription: "VietWatchNav cần quyền vị trí chạy nền để tiếp tục gửi Mini-Map lên đồng hồ GT 4 khi khóa màn hình."
+                  NSLocationAlwaysAndWhenInUseUsageDescription: "VietWatchNav cần quyền vị trí chạy nền để tiếp tục gửi Mini-Map lên đồng hồ Huawei khi khóa màn hình."
                   UIBackgroundModes:
                     - bluetooth-central
                     - location

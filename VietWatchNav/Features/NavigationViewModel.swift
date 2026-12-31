@@ -662,7 +662,7 @@ final class NavigationViewModel: ObservableObject {
             notificationsAuthorized = granted
             if granted {
                 ancsTransport.sendTestNotification(delaySeconds: 3.0)
-                showTransientStatus("Đã hẹn gửi thử sau 3 giây — hãy khóa màn hình iPhone để xem GT 4 rung!")
+                showTransientStatus("Đã hẹn gửi thử sau 3 giây — hãy khóa màn hình iPhone để xem đồng hồ rung!")
             } else {
                 errorMessage = "Bạn chưa bật quyền Thông báo. Vào Cài đặt iPhone → 96Deg Nav → Thông báo để bật."
             }

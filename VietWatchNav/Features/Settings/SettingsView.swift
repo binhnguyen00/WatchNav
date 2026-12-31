@@ -32,10 +32,10 @@ struct SettingsView: View {
                     Toggle("Đọc chỉ đường tiếng Việt", isOn: $viewModel.voiceEnabled)
                 }
 
-                Section("Đồng bộ Huawei Watch GT 4") {
+                Section("Đồng bộ đồng hồ Huawei") {
                     Toggle("Gửi mũi tên sang đồng hồ", isOn: $viewModel.watchSyncEnabled)
                     Toggle("Bỏ dấu tiếng Việt trên đồng hồ", isOn: $viewModel.stripDiacritics)
-                    Toggle("Hiện khung GT 4 Mini-Map trên iPhone", isOn: $viewModel.showWatchPreview)
+                    Toggle("Hiện khung Mini-Map đồng hồ trên iPhone", isOn: $viewModel.showWatchPreview)
 
                     Button {
                         viewModel.requestNotificationPermissionAndTest()
@@ -43,7 +43,7 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "bell.badge.fill")
                                 .foregroundColor(Color(red: 0.20, green: 0.88, blue: 0.62))
-                            Text("Gửi thử thông báo lên GT 4 (sau 3 giây)")
+                            Text("Gửi thử thông báo lên đồng hồ (sau 3 giây)")
                                 .fontWeight(.semibold)
                         }
                     }
@@ -62,9 +62,9 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Hướng dẫn bật nhận trên GT 4 (3 bước)") {
+                Section("Hướng dẫn bật nhận trên đồng hồ (3 bước)") {
                     VStack(alignment: .leading, spacing: 8) {
-                        guideRow("1", "Mở app Huawei Health trên iPhone → Thiết bị → Watch GT 4 → Thông báo.")
+                        guideRow("1", "Mở app Huawei Health trên iPhone → Thiết bị → chọn đồng hồ → Thông báo.")
                         guideRow("2", "Bật công tắc Thông báo cho ứng dụng 96Deg Nav.")
                         guideRow("3", "Tắt mục \"Tắt tiếng khi dùng điện thoại\" nếu muốn rung cả khi mở sáng màn hình iPhone. Khi chạy xe nên khóa màn hình iPhone bỏ túi.")
                     }
@@ -78,7 +78,7 @@ struct SettingsView: View {
                         Text("96Deg Nav v1.2 (Free)")
                             .foregroundColor(.secondary)
                     }
-                    Text("Hỗ trợ chọn đường thông minh né kẹt xe (Apple Live Traffic + Valhalla Xe máy + TomTom tùy chọn), tự rà soát tuyến nhanh hơn mỗi 3 phút, và gói dữ liệu Mini-Map Vector cho Watch GT 4.")
+                    Text("Hỗ trợ chọn đường thông minh né kẹt xe (Apple Live Traffic + Valhalla Xe máy + TomTom tùy chọn), tự rà soát tuyến nhanh hơn mỗi 3 phút, và gói dữ liệu Mini-Map Vector cho đồng hồ Huawei.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }

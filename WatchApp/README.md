@@ -1,4 +1,4 @@
-# Hướng dẫn Build, Ký & Cài `VietWatchNav.bin` Mini-Map lên Huawei Watch GT 4
+# Hướng dẫn Build, Ký & Cài `VietWatchNav.bin` Mini-Map lên Huawei Watch GT 4 / GT 2 46mm
 
 Tất cả đều **100% miễn phí, không cần Mac, không cần cài Java/DevEco Studio** — chỉ dùng PowerShell (có sẵn OpenSSL từ Git for Windows) và **GitHub Actions**.
 
@@ -28,7 +28,7 @@ Vào `https://developer.huawei.com` → **AppGallery Connect**:
    - Tải về file `.cer` → lưu thành `signing/mykey-debug.cer`.
 2. **Devices → Add**:
    - Loại: **Sports watch** *(lite wearable)*
-   - Dán mã **UDID của Watch GT 4**.
+   - Dán mã **UDID đồng hồ của bạn**.
 3. **My projects → Create project → Add app**:
    - Nền tảng: **HarmonyOS**
    - Thiết bị: **Sports watch**
@@ -37,7 +37,7 @@ Vào `https://developer.huawei.com` → **AppGallery Connect**:
 4. **Profiles → Add**:
    - Chọn app `com.vietwatchnav.watch`
    - Loại: **Debug**
-   - Chọn certificate vừa tạo + chọn chiếc GT 4 vừa thêm
+   - Chọn certificate vừa tạo + chọn đồng hồ vừa thêm
    - Tải file `.p7b` → lưu thành `signing/profiles/com.vietwatchnav.watch.p7b`.
 
 *(Mỗi người bạn muốn cài chung chỉ cần thêm UDID đồng hồ của họ vào bước 2 rồi tải lại file `.p7b`.)*
@@ -63,14 +63,25 @@ Get-Content "signing\password.txt" -Raw | Set-Clipboard
 ```
 
 Sau đó vào tab **Actions** trên GitHub:
-1. Chạy **`Build GT 4 Watch App (.bin)`** → tải **`VietWatchNav.bin`**.
+1. Chạy **`Build Watch App (.bin)`** → chọn `watch_model` (`gt4` hoặc `gt2-46mm`), giữ `compatible_api` là `6` → tải **`VietWatchNav.bin`**.
 2. Chạy **`Build GT 4 BLE Mini-Map IPA (VietWatchNav + HuaSideload)`** → tải **`VietWatchNav-GT4-BLE-unsigned.ipa`**.
 
 ---
 
-## Bước 4: Cài lên iPhone & nạp lên Watch GT 4
+## Bước 4: Cài lên iPhone & nạp lên đồng hồ
 1. Cài **`VietWatchNav-GT4-BLE-unsigned.ipa`** lên iPhone bằng **Sideloadly / SideStore**.
-2. Mở app trên iPhone → kết nối Bluetooth (pair) với **Huawei Watch GT 4** *(để tắt "Send setup after pairing" nếu đồng hồ đang dùng chung với Huawei Health!)*.
+2. Mở app trên iPhone → kết nối Bluetooth (pair) với đồng hồ *(để tắt "Send setup after pairing" nếu đồng hồ đang dùng chung với Huawei Health!)*.
 3. Copy file **`VietWatchNav.bin`** vào iPhone → vào tab **Install → Watch apps → Install from Files (.bin)…** → chọn `VietWatchNav.bin`.
-4. Kiểm tra **Bundle ID app** hiển thị trong mục **VietWatchNav** trên iPhone: nếu Sideloadly/SideStore có thêm hậu tố Team ID (ví dụ `com.vietwatchnav.app.XXXXXX`), hãy chạy lại workflow `Build GT 4 Watch App (.bin)` và nhập đúng Bundle ID đó vào ô `phone_bundle_id` để 2 chiều đồng hồ ↔ iPhone nhận nhau.
-5. Mở app **VietWatchNav** trên GT 4 → bấm **Gửi Mini-Map mẫu lên GT 4** trên iPhone → xem Mini-Map hiện trực tiếp trên mặt đồng hồ tròn! Sau đó bấm **Mở Bản Đồ & Dẫn Đường** để đi đường thật.
+4. Kiểm tra **Bundle ID app** hiển thị trong mục **VietWatchNav** trên iPhone: nếu Sideloadly/SideStore có thêm hậu tố Team ID (ví dụ `com.vietwatchnav.app.XXXXXX`), hãy chạy lại workflow `Build Watch App (.bin)` và nhập đúng Bundle ID đó vào ô `phone_bundle_id` để 2 chiều đồng hồ ↔ iPhone nhận nhau.
+5. Mở app **VietWatchNav** trên đồng hồ → bấm **Gửi Mini-Map mẫu lên đồng hồ** trên iPhone → xem Mini-Map hiện trực tiếp trên mặt đồng hồ tròn! Sau đó bấm **Mở Bản Đồ & Dẫn Đường** để đi đường thật.
+
+
+---
+
+## Ghi chú cho GT 2 46mm (thử nghiệm)
+Chưa kiểm tra trên máy thật; firmware GT 2 có thể không cho cài app ngoài.
+
+- Khi ghép nối, để **Pairing method: Automatic**. Nếu không ghép được, thử **HiChain Lite**.
+- Lỗi **103 ngay sau 10%**: sai UDID, chứng chỉ hoặc tên gói trong `.p7b`.
+- Lỗi **103 sau 50%**: đồng hồ từ chối nội dung gói. Chạy lại workflow với `compatible_api` là `5`, rồi `4`.
+- Vẫn không cài được: dùng chỉ đường qua thông báo Huawei Health, không cần app trên đồng hồ.

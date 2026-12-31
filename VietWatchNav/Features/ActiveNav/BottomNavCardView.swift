@@ -60,7 +60,7 @@ struct BottomNavCardView: View {
                 HStack(spacing: 8) {
                     Image(systemName: watchSyncEnabled ? "applewatch.radiowaves.left.and.right" : "applewatch.slash")
                         .foregroundColor(watchSyncEnabled ? Color(red: 0.20, green: 0.88, blue: 0.62) : .gray)
-                    Text(watchSyncEnabled ? "GT 4: Đang đồng bộ (\(watchSentCount) lần gửi)" : "GT 4: Đã tắt đồng bộ")
+                    Text(watchSyncEnabled ? "Đồng hồ: Đang đồng bộ (\(watchSentCount) lần gửi)" : "Đồng hồ: Đã tắt đồng bộ")
                         .font(.caption.weight(.medium))
                         .foregroundColor(.white.opacity(0.85))
                     Spacer()
